@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interactive 3D EEG head</title>
-<style>html,body,#eeg{margin:0;width:100%;height:100%;background:#25292b} #eeg-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none} body.failed #eeg-fallback{display:block}</style>
+<style>html,body,#eeg{margin:0;width:100%;height:100%;background:#25292b;overflow:hidden} #eeg-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none} body.failed #eeg-fallback{display:block}</style>
 <script src="plotly-gl3d-2.25.2.min.js" defer></script></head><body>
 <div id="eeg" aria-label="Interactive 3D EEG head"></div>
 <img id="eeg-fallback" alt="Static preview of the 3D EEG head" src="portfolio-eeg-preview.png">

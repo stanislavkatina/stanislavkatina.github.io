@@ -5284,7 +5284,11 @@ Symmetric signal colour scale
       const ready=canvas?.width>0&&canvas?.height>0&&(box.dataset.model==='nose'
         ? Boolean(viewer.rglinstance?.scene)
         : Boolean(viewer._fullLayout?._plots?.scene||viewer._fullLayout?.scene?._scene));
-      if(ready){
+      if(box.dataset.model==='eeg' && doc?.getElementById('eeg')?.dataset.failed){
+        notice('error','Interactive 3D is unavailable on this device. A static preview is shown.');
+        clearInterval(timer);timer=undefined;return;
+      }
+      if(box.dataset.model==='eeg'?doc?.getElementById('eeg')?.dataset.ready==='true':ready){
         if(box.dataset.state!=='ready'){
           requestAnimationFrame(()=>requestAnimationFrame(()=>{
             if(canvas.isConnected && box.dataset.state!=='error'){
